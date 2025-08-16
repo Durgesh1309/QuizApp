@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Questions by Category</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body { padding:20px; }
+    iframe { width:100%; height:520px; border:1px solid #ddd; border-radius:6px; background:#fff; }
+  </style>
+</head>
+<body class="container">
+  <h1 class="mb-4">Manage Questions</h1>
+
+  <!-- Load list INTO iframe only -->
+  <form class="row g-3 mb-3" action="admin/question/list" method="get" target="listFrame">
+    <div class="col-auto">
+      <label class="form-label">Category ID</label>
+      <input type="number" class="form-control" name="categoryId" placeholder="e.g. 1" required>
+    </div>
+    <div class="col-auto align-self-end">
+      <button class="btn btn-primary">Load Questions</button>
+    </div>
+    <div class="col-auto align-self-end">
+      <!-- Open add page in the top window so it doesn't appear inside the iframe -->
+      <a class="btn btn-success" href="admin-add-question.html" target="_top">Add Question</a>
+    </div>
+  </form>
+
+  <iframe name="listFrame" title="Questions List"></iframe>
+
+  <hr class="my-4">
+  <a class="btn btn-secondary" href="admin-dashboard.html" target="_top">Back</a>
+</body>
+</html>

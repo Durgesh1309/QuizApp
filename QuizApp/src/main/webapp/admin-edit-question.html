@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Question (Admin)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style> body{padding:20px;} </style>
+</head>
+<body class="container">
+  <h1 class="mb-4">Edit Question</h1>
+  <div id="alert" class="alert d-none" role="alert"></div>
+
+  <form id="editForm" action="admin/question/update" method="post" class="row g-3" target="_top">
+    <input type="hidden" name="questionId" id="questionId">
+    <input type="hidden" name="categoryId" id="categoryId">
+
+    <div class="col-md-4">
+      <label class="form-label">Question Type</label>
+      <select name="questionType" id="questionType" class="form-select">
+        <option value="single">Single Correct</option>
+        <option value="multiple">Multiple Correct</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Marks</label>
+      <input type="number" name="marks" id="marks" class="form-control" min="1" required>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Question Text</label>
+      <textarea name="questionText" id="questionText" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <hr class="mt-4">
+    <div class="col-12"><h5>Options</h5></div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText1" id="optionText1" required></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect1" id="isCorrect1" value="1">
+      <label class="form-check-label" for="isCorrect1">Correct</label>
+    </div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText2" id="optionText2" required></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect2" id="isCorrect2" value="1">
+      <label class="form-check-label" for="isCorrect2">Correct</label>
+    </div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText3" id="optionText3"></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect3" id="isCorrect3" value="1">
+      <label class="form-check-label" for="isCorrect3">Correct</label>
+    </div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText4" id="optionText4"></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect4" id="isCorrect4" value="1">
+      <label class="form-check-label" for="isCorrect4">Correct</label>
+    </div>
+
+    <div class="col-12 mt-3">
+      <button class="btn btn-primary">Save</button>
+      <a class="btn btn-secondary" id="backLink" href="admin-questions-list.html" target="_top">Back</a>
+    </div>
+  </form>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const qid = params.get('questionId');
+    const catId = params.get('categoryId');
+    const alertBox = document.getElementById('alert');
+    const backLink = document.getElementById('backLink');
+
+    if (!qid || !catId) show('Missing questionId/categoryId', 'danger');
+
+    document.getElementById('questionId').value = qid || '';
+    document.getElementById('categoryId').value = catId || '';
+    backLink.href = 'admin-questions-list.html?categoryId=' + encodeURIComponent(catId || '');
+
+    fetch('admin/question/get?questionId=' + encodeURIComponent(qid))
+      .then(r => r.json())
+      .then(d => {
+        if (d.error) return show(d.error, 'danger');
+        document.getElementById('questionText').value = d.questionText || '';
+        document.getElementById('questionType').value = d.questionType || 'single';
+        document.getElementById('marks').value = d.marks || 1;
+      })
+      .catch(e => show('Load question failed: ' + e, 'danger'));
+
+    fetch('admin/question/options?questionId=' + encodeURIComponent(qid))
+      .then(r => r.json())
+      .then(opts => {
+        setOpt(1, opts[0]); setOpt(2, opts[1]); setOpt(3, opts[2]); setOpt(4, opts);
+      })
+      .catch(e => show('Load options failed: ' + e, 'danger'));
+
+    function setOpt(i, o){
+      document.getElementById('optionText'+i).value = o && o.optionText ? o.optionText : '';
+      document.getElementById('isCorrect'+i).checked = !!(o && o.isCorrect);
+    }
+    function show(msg, type){
+      alertBox.className = 'alert alert-' + type;
+      alertBox.textContent = msg;
+      alertBox.classList.remove('d-none');
+    }
+  </script>
+</body>
+</html>

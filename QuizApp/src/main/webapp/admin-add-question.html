@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Add Question (Admin)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style> body{padding:20px;} </style>
+</head>
+<body class="container">
+  <h1 class="mb-4">Add Question</h1>
+
+  <form action="admin/question/create" method="post" class="row g-3" id="createForm" target="_top">
+    <div class="col-md-4">
+      <label class="form-label">Category ID</label>
+      <input type="number" name="categoryId" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Question Type</label>
+      <select name="questionType" class="form-select" id="qType">
+        <option value="single">Single Correct</option>
+        <option value="multiple">Multiple Correct</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Marks</label>
+      <input type="number" name="marks" class="form-control" value="1" min="1" required>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Question Text</label>
+      <textarea name="questionText" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <hr class="mt-4">
+    <div class="col-12"><h5>Options</h5></div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText1" required></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect1" value="1"><label class="form-check-label">Correct</label>
+    </div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText2" required></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect2" value="1"><label class="form-check-label">Correct</label>
+    </div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText3"></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect3" value="1"><label class="form-check-label">Correct</label>
+    </div>
+
+    <div class="col-md-10"><input type="text" class="form-control" name="optionText4"></div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+      <input class="form-check-input me-2" type="checkbox" name="isCorrect4" value="1"><label class="form-check-label">Correct</label>
+    </div>
+
+    <div class="col-12 mt-3">
+      <button class="btn btn-primary">Create</button>
+      <a class="btn btn-secondary" href="admin-questions-list.html" target="_top">Back</a>
+    </div>
+  </form>
+
+  <script>
+    // Client-side validation to complement server-side checks
+    document.getElementById('createForm').addEventListener('submit', function(e){
+      const type = document.getElementById('qType').value;
+      const checks = ['isCorrect1','isCorrect2','isCorrect3','isCorrect4']
+        .map(n => document.querySelector('[name="'+n+'"]')).filter(Boolean);
+      const texts = ['optionText1','optionText2','optionText3','optionText4']
+        .map(n => document.querySelector('[name="'+n+'"]')).filter(Boolean);
+      const filled = texts.filter(x => x.value && x.value.trim().length>0).length;
+      const correct = checks.filter(c => c.checked).length;
+      if (filled < 2) { alert('Please provide at least 2 options.'); e.preventDefault(); return; }
+      if (type === 'single' && correct !== 1) { alert('Single-correct requires exactly 1 correct option.'); e.preventDefault(); return; }
+      if (type === 'multiple' && correct < 2) { alert('Multiple-correct requires at least 2 correct options.'); e.preventDefault(); return; }
+    });
+  </script>
+</body>
+</html>

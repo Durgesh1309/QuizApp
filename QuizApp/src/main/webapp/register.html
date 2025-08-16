@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style> body{padding:20px;} </style>
+</head>
+<body class="container">
+  <h1 class="mb-4">Create Account</h1>
+
+  <!-- Alert marker included by RegisterPageServlet when msg is present -->
+  <div id="alertSpot"></div>
+
+  <!-- Adjust action to your context path -->
+  <form class="row g-3" action="/QuizApp/register" method="post" novalidate>
+    <div class="col-md-6">
+      <label class="form-label">Name</label>
+      <input type="text"
+             class="form-control"
+             name="name"
+             required
+             maxlength="50"
+             pattern="[A-Za-z .-]+"
+             placeholder="e.g., John Doe"
+             >
+      <div class="form-text">Letters, spaces, dots, or hyphens only. No numbers.</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      <input type="email"
+             class="form-control"
+             name="email"
+             required
+             maxlength="100"
+             placeholder="e.g., john@example.com"
+            >
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Password</label>
+      <input type="password"
+             class="form-control"
+             name="password"
+             required
+             minlength="6"
+             placeholder="At least 6 characters">
+    </div>
+
+    <div class="col-12">
+     <div class="col-12"> <button class="btn btn-primary" type="submit">Register</button> <a class="btn btn-secondary ms-2" href="login.html" role="button">Login</a> </div>
+    </div>
+  </form>
+
+  <script>
+    // Enhance UX: strip disallowed characters from name on input (server still validates)
+    const nameField = document.querySelector('input[name="name"]');
+    if (nameField) {
+      nameField.addEventListener('input', () => {
+        nameField.value = nameField.value.replace(/[^A-Za-z .-]/g, '');
+      });
+    }
+  </script>
+</body>
+</html>
